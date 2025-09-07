@@ -49,6 +49,8 @@ class View(ft.UserControl):
         # List View where the reply is printed
         self._txt_result = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
         self._page.controls.append(self._txt_result)
+
+        self._controller.getAllDates()
         self._page.update()
 
     @property
