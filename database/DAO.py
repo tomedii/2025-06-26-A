@@ -8,23 +8,34 @@ class DAO():
     def getAllNodes():
         cnx = DBConnect.get_connection()
         cursor = cnx.cursor(dictionary=True)
-        query = """SELECT c.circuitId, c.circuitRef, c.circuitRef, c.name, c.location, c.country, 
-                            c.lat, c.Ing, c.alt, c.url, r.year, r.raceId
+        query = """SELECT c.circuitId, c.circuitRef, c.name, c.location, c.country, 
+                            c.lat, c.lng, c.alt, c.url, r.year, r.raceId
                     from circuits as c
-                    join races as r on c.circuitId = r.circuitId
-                    group by c.circuitId"""
+                    join races as r on c.circuitId = r.circuitId"""
         cursor.execute(query)
 
         res = []
         for row in cursor:
-            try:
-                res.append(Circuito(**row))
-            except Exception:
-                pass
+            if any(c.circuitId == row["circuitId"] for c in row):
+                res[len(res)].raceId.append([row["raceId"], row["year"]])
+            else:
+                Circuito(
+                    circuitId=row["circuitId"],
+                    circuitRef=row["circuitRef"],
+                    name=row["name"],
+                    location=row["location"],
+                    country=row["country"],
+                    lat=row["lat"],
+                    lng=row["lng"],
+                    alt=row["alt"],
+                    url=row["url"],
+                    raceIdYear=[[row["raceId"], row["year"]]]
+                )
 
         cursor.close()
         cnx.close()
         return res
+
 
     @staticmethod
     def getAllCircuits(d1, d2):
@@ -34,17 +45,27 @@ class DAO():
                             c.lat, c.lng, c.alt, c.url, r.year, r.raceId
                     from circuits as c
                     join races as r on c.circuitId = r.circuitId
-                    group by c.circuitId
                     having r.year > %s and r.year  %s
                     """
-        cursor.execute(query)
+        cursor.execute(query, (d1, d2))
 
         res = []
         for row in cursor:
-            try:
-                res.append(Circuito(**row))
-            except Exception:
-                pass
+            if any(c.circuitId == row["circuitId"] for c in row):
+                res[len(res)].raceId.append([row["raceId"], row["year"]])
+            else:
+                Circuito(
+                    circuitId=row["circuitId"],
+                    circuitRef=row["circuitRef"],
+                    name=row["name"],
+                    location=row["location"],
+                    country=row["country"],
+                    lat=row["lat"],
+                    lng=row["lng"],
+                    alt=row["alt"],
+                    url=row["url"],
+                    raceIdYear=[[row["raceId"], row["year"]]]
+                )
 
         cursor.close()
         cnx.close()
@@ -61,7 +82,7 @@ class DAO():
 
         res = []
         for row in cursor:
-            res.append(row)
+            res.append(row["year"])
 
         cursor.close()
         cnx.close()
@@ -73,7 +94,7 @@ class DAO():
         cursor = cnx.cursor(dictionary=True)
         query = """SELECT driverId, position, raceId
                         from result
-                        group by raceId
+                        where position is not null
                         order by position ASC"""
         cursor.execute(query)
 

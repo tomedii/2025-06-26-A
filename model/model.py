@@ -26,31 +26,35 @@ class Model:
 
         #aggiunta dati piloti
         aggiunta = []
-        for n in alledges:
-            print(n["races"], " n;")
+        for c in alledges:
+            #print(n["races"], " n;")
             for p in piloti:
-                print(p, "p;")
-                if n.raceId == p["races"]:
-                    print(p, " cè")
+                #print(p, "p;")
+                if c.raceId == p["raceId"]: #############  p["races"]
+                    #print(p, " cè")
                     aggiunta.append(p)
-                else:
-                    print(p, " cè")
+                #else:
+                    #print(p, " cè")
 
-            self._graph.nodes[n.circuitId]["piloti"].append(aggiunta)
-            #self._graph.nodes[n.circuitId].setdefault("piloti", []).extend(aggiunta)
+            #self._graph.nodes[c.circuitId]["piloti"].append(aggiunta) per aggiungere con proprietà preesistente
+            self._graph.nodes[c.circuitId].setdefault("piloti", []).extend(aggiunta)
             aggiunta = []
 
-        # for e1 in alledges:
-        #     if e1.circuitId in self._graph:
-        #         for e2 in alledges:
-        #             if e2.year in self._graph:
-        #                 if e2.circuitId == e1.circuitId:
-        #                     if self._graph.has_edge(e1.circuitId, e2.circuitId):
-        #                         pass
-        #                     else:
-        #                         p = 0
-        #                         for i in
-        #                         self._graph.add_edge(e1.circuitId, e2.circuitId, weight=1)
+
+        #edges creazione
+        p = 0
+        for e1 in alledges:
+            for e2 in alledges:
+                for y in e1.raceIdYear:
+                    if any(y[1] == c.raceIdYear[1] for c in e2):
+
+
+                    if self._graph.has_edge(e1.circuitId, e2.circuitId):
+                        pass
+                    else:
+                        p = 0
+                        for i in
+                        self._graph.add_edge(e1.circuitId, e2.circuitId, weight=p)
 
         return self._graph.number_of_nodes(), self._graph.number_of_edges()
 
