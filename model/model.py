@@ -47,14 +47,16 @@ class Model:
             for e2 in alledges:
                 for y in e1.raceIdYear:
                     if any(y[1] == c.raceIdYear[1] for c in e2):
+                        for k1 in e1.raceIdYear:
+                            p += 1
+                        for k2 in e2.raceIdYear:
+                            p += 1
 
-
-                    if self._graph.has_edge(e1.circuitId, e2.circuitId):
-                        pass
-                    else:
-                        p = 0
-                        for i in
-                        self._graph.add_edge(e1.circuitId, e2.circuitId, weight=p)
+                if self._graph.has_edge(e1.circuitId, e2.circuitId):
+                    pass
+                else:
+                    self._graph.add_edge(e1.circuitId, e2.circuitId, weight=p)
+                    p = 0
 
         return self._graph.number_of_nodes(), self._graph.number_of_edges()
 
